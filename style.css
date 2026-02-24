@@ -1,0 +1,111 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body with Background Image */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+
+    background: 
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url("images/bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Main Container */
+.container {
+    margin-top: 150px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.5em;
+    min-height: 40px;
+}
+
+/* Photo Gallery */
+.gallery {
+    margin-top: 60px;
+    padding-bottom: 50px;
+}
+
+.gallery img {
+    width: 250px;
+    margin: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+/* Floating Balloons */
+.balloons {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.balloon {
+    width: 60px;
+    height: 80px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -120px;
+    animation: floatUp 10s infinite ease-in;
+}
+
+/* Individual Balloon Colors */
+.balloon:nth-child(1) { left: 10%; background: #ff4b2b; animation-duration: 8s; }
+.balloon:nth-child(2) { left: 30%; background: #ffd700; animation-duration: 10s; }
+.balloon:nth-child(3) { left: 60%; background: #00c9ff; animation-duration: 12s; }
+.balloon:nth-child(4) { left: 80%; background: #2ecc71; animation-duration: 9s; }
+
+/* Balloon Animation */
+@keyframes floatUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-1200px); }
+}
+
+/* Heart Animation */
+.heart {
+    position: fixed;
+    bottom: 0;
+    animation: rise 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-1000px); opacity: 0; }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    h1 { font-size: 2em; }
+
+    .gallery img {
+        width: 90%;
+        max-width: 300px;
+    }
+}
